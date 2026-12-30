@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Wi-Fi + BLE module, low-cost version — specification, architecture and price</title>
+<style>
+  @page { size: A4; margin: 14mm 14mm 14mm 14mm; }
+  body { font-family: Helvetica, Arial, sans-serif; font-size: 10pt; color: #1d2731; line-height: 1.38; margin: 0; }
+  h1 { font-size: 19pt; margin: 0 0 2px 0; }
+  h2 { font-size: 13pt; margin: 18px 0 6px 0; padding-bottom: 3px; border-bottom: 2px solid #33414f; }
+  h3 { font-size: 11pt; margin: 12px 0 4px 0; }
+  .sub { color: #5a6876; font-size: 9.5pt; margin-bottom: 10px; }
+  table { border-collapse: collapse; width: 100%; margin: 4px 0 8px 0; font-size: 9.2pt; }
+  th, td { border: 1px solid #c9d1d9; padding: 3px 6px; vertical-align: top; text-align: left; }
+  th { background: #eef2f5; }
+  td.r, th.r { text-align: right; white-space: nowrap; }
+  tr.tot td { font-weight: bold; background: #fbf1e2; }
+  tr.hl td { background: #fbf1e2; font-weight: bold; }
+  .kpi { display: flex; gap: 8px; margin: 8px 0 4px 0; }
+  .kpi div { flex: 1; border: 1px solid #c9d1d9; border-radius: 6px; padding: 6px 8px; }
+  .kpi b { display: block; font-size: 14pt; }
+  .kpi span { color: #5a6876; font-size: 8.5pt; }
+  .note { background: #f4f6f8; border-left: 3px solid #8fa1b3; padding: 5px 8px; margin: 6px 0; font-size: 9pt; }
+  .warn { background: #fdf2e9; border-left: 3px solid #c46a00; padding: 5px 8px; margin: 6px 0; font-size: 9pt; }
+  ul { margin: 3px 0 6px 0; padding-left: 18px; }
+  li { margin: 1px 0; }
+  .pb { page-break-before: always; }
+  svg { width: 100%; height: auto; }
+  .keep { break-inside: avoid; }
+  tr { break-inside: avoid; }
+  .small { font-size: 8.5pt; color: #5a6876; }
+</style>
+</head>
+<body>
+
+<h1>Wi-Fi + BLE module — low-cost version</h1>
+<div class="sub">ESP32-C6 · 4 DI · 4 DO · 1 × isolated CAN · 1 × isolated RS-485 · on-board antenna · Draft 0.1, 2026-12-25 · prices in INR at 100 units · all prices ESTIMATE unless a source is given</div>
+
+<div class="kpi">
+  <div><b>≈ INR 1,285</b><span>BOM, full variant (RS-485 + CAN). Base variant without them ≈ 960, under the 1,000 target</span></div>
+  <div><b>≈ INR 2,128</b><span>price before profit</span></div>
+  <div><b>≈ INR 2,766</b><span>price after profit (ex-works)</span></div>
+  <div><b>≥ 5 m / ≥ 20 m</b><span>Wi-Fi / BLE range, on-board antenna</span></div>
+</div>
+
+<h2>1. What it is</h2>
+<ul>
+  <li><b>Role.</b> A low-cost Wi-Fi + BLE IO node for customers who do not need 4G. It is also the Wi-Fi uplink of a stack.</li>
+  <li><b>Single chip.</b> The ESP32-C6 module does everything:
+    <ul>
+      <li>Wi-Fi 6 and BLE 5</li>
+      <li>the CAN controller (TWAI)</li>
+      <li>the UARTs for RS-485 and the stack bus</li>
+      <li>all 8 IO channels, wired directly to its pins</li>
+    </ul>
+    There is no IO expander and no second processor.</li>
+  <li><b>Built for lowest cost.</b>
+    <ul>
+      <li>2-layer PCB</li>
+      <li>isolated RS-485 and isolated CAN, each a single chip with its isolated supply built in</li>
+      <li>protected low-side 24 V outputs (self-protected MOSFETs)</li>
+      <li>on-board PCB antenna</li>
+    </ul>
+  </li>
+  <li><b>Fits the family.</b> It has the same power stage family (LMR51420), stack bus, battery-board socket and I²C accessory port as the other modules.</li>
+</ul>
+
+<h2>2. Specifications</h2>
+<table>
+  <tr><th style="width:26%">Item</th><th>Specification</th></tr>
+  <tr><td>Radio module</td><td>Espressif ESP32-C6-WROOM-1-N8. Pre-certified, PCB antenna, 8 MB flash, 18 × 25.5 mm, −40 to 85 °C. N16 (16 MB) as an option.</td></tr>
+  <tr><td>Processor</td><td>ESP32-C6: 32-bit RISC-V at 160 MHz, plus a 20 MHz low-power core. 512 KB SRAM. Secure boot, flash encryption, hardware crypto.</td></tr>
+  <tr><td>Wi-Fi</td><td>Wi-Fi 6 (802.11ax), plus 802.11 b/g/n. 2.4 GHz, 20 MHz channels. Up to +20 dBm. Station and soft-AP.</td></tr>
+  <tr><td>Bluetooth</td><td>Bluetooth LE 5 (2 Mbit/s, long range coded PHY). Used for setup from a phone app.</td></tr>
+  <tr><td>Thread and Matter</td><td>802.15.4 Thread radio. Matter over Thread and over Wi-Fi (owner, 2026-12-25). Zigbee is not supported. Matter needs a firmware stack and CSA certification (see open points).</td></tr>
+  <tr><td>Antenna and range</td><td>On-board PCB antenna. In a plastic housing (or behind a plastic window), at least 5 m Wi-Fi to an access point and 20 m BLE to a phone, indoors, line of sight. See §5.</td></tr>
+  <tr><td>Digital inputs</td><td>4 × 24 V DC, opto-isolated (LTV-217 class), one shared common. On at ≥ 15 V, off at ≤ 5 V (IEC 61131-2 type 1, to confirm). One LED per input. Each input is protected by:
+    <ul>
+      <li>a TVS diode (SMAJ33CA class) against surge and ESD</li>
+      <li>two series surge-rated 1206 resistors that limit the current; the input survives a constant 32 V and miswiring to the DC supply</li>
+      <li>a reverse diode across the opto LED, so a reversed input is not damaged</li>
+    </ul>
+    Each input withstands 0–32 V continuous, reverse polarity, and ±1 kV surge / ±8 kV ESD (IEC 61000-4-5 / -4-2, to verify by test).</td></tr>
+  <tr><td>Digital outputs</td><td>4 × 24 V DC low-side (sinking) outputs, up to 0.5 A each, every output fully protected, including against short circuits. Each output uses a Diodes ZXMS6004FF self-protected MOSFET (IntelliFET, 60 V), which has:
+    <ul>
+      <li>short-circuit protection: an active current limit (≈ 1–2 A), then thermal shutdown with auto-restart, so a shorted output to +24 V survives indefinitely</li>
+      <li>over-temperature protection</li>
+      <li>an over-voltage active clamp for inductive loads</li>
+      <li>ESD protection</li>
+    </ul>
+    Each output also has an LED. The outputs are off at power-up, in reset and after a watchdog reset.</td></tr>
+  <tr><td>RS-485</td><td>1 port, Modbus RTU, up to 0.5 Mbit/s, half duplex, <b>isolated</b> (owner, 2026-12-25). Chipanalog CA-IS2092W: isolated transceiver with an integrated isolated DC-DC, 2.5 kV<sub>RMS</sub> isolation, ±15 kV ESD on the bus pins. SM712 TVS, resettable fuses on A/B, jumper for 120 Ω termination. Driven by the ESP32-C6's UART. Same part as the full-IO module.</td></tr>
+  <tr><td>CAN</td><td>1 port, CAN 2.0A/B up to 1 Mbit/s (J1939, CANopen), <b>isolated</b> (owner, 2026-12-25). Uses the ESP32-C6's built-in TWAI controller with a Chipanalog CA-IS2062A isolated CAN transceiver, which has an integrated isolated DC-DC. CAN ESD diode, jumper for 120 Ω termination. Not CAN-FD. Same part as the full-IO module.</td></tr>
+  <tr><td>Stack bus</td><td>2 × Molex Micro-Fit 3.0 4-pin (Micro-Fit-compatible part allowed): BUS_V, GND, RS485_A, RS485_B, passed straight through. ST3485EB transceiver on the ESP32-C6's second UART. One jumper included.</td></tr>
+  <tr><td>Power input</td><td>5–32 V DC (2-pole pluggable), BUS_V from the stack, USB-C 5 V (no PD). TI LMR51420 buck → 5 V → LDO → 3.3 V. Reverse-polarity and surge protection, resettable input fuse.</td></tr>
+  <tr><td>Consumption</td><td>Wi-Fi connected, outputs off: ≈ 0.35 W for the base variant, ≈ 0.75 W for the full variant (the two isolated transceivers with their built-in DC-DCs add ≈ 0.2 W each). Peaks of ≈ 1.5 W during Wi-Fi transmit. All ESTIMATE, to measure.</td></tr>
+  <tr><td>Battery</td><td>Socket for the optional battery + charger board (one 18650 cell). The socket is fitted with the battery option.</td></tr>
+  <tr><td>Estimated battery life</td><td>One 18650, 3,000 mAh: ≈ 10.8 Wh, of which ≈ 8.7 Wh is usable after cut-off and conversion losses (≈ 85 %).
+    <ul>
+      <li><b>Always connected</b> (Wi-Fi modem sleep, MQTT session open, LEDs on): ≈ 25 h for the base variant, ≈ 12 h for the full variant.</li>
+      <li><b>Power-save</b>, base variant: deep sleep, waking every 15 min to read the inputs and publish (≈ 1 J per wake) on a ≈ 15 mW floor (battery-board boost and regulators). That is ≈ 1.4 kJ per day, or ≈ 3 weeks.</li>
+    </ul>
+    All ESTIMATE, to measure on the prototype. Power-save on the RS-485 / CAN variants would need the isolated transceivers switched off (one load switch each, ≈ INR 10, not in the BOM).</td></tr>
+  <tr><td>Firmware</td><td>Zephyr. Over-the-air updates with two image slots, plus a data-log partition (≈ 4 MB) in the module's 8 MB flash. Console and flashing over USB-C.</td></tr>
+  <tr><td>Watchdog</td><td>The ESP32-C6's hardware watchdogs (RTC and super watchdog, independent clock). On a hang the chip resets, its pins float and the gate pull-downs switch every output off.</td></tr>
+  <tr><td>Indicators</td><td>PWR, STATUS (Wi-Fi / BLE state by blink code), plus one LED per IO channel (8).</td></tr>
+  <tr><td>Accessory port</td><td>I²C, JST SH 4-pin (Qwiic order), for a small display.</td></tr>
+  <tr><td>Terminals</td><td>3.81 mm pluggable:
+    <ul>
+      <li>DC IN (2)</li>
+      <li>DI (4 + COM)</li>
+      <li>DO (4 + 0 V)</li>
+      <li>RS-485 (A, B, GND)</li>
+      <li>CAN (H, L, GND)</li>
+    </ul>
+    That is 18 poles.</td></tr>
+  <tr><td>Housing</td><td>DIN-rail, plastic, UL 94 V-0, 35–45 mm wide (fit to confirm), IP20.</td></tr>
+  <tr><td>Environment</td><td>−20 to 60 °C operating (to confirm), 5–95 % RH non-condensing.</td></tr>
+</table>
+
+<div class="pb"></div>
+<h2>3. Architecture</h2>
+<img src="block-diagram.svg" alt="Block diagram" style="width:100%">
+
+<h3>Pin map (proposed, to verify at schematic capture)</h3>
+<table>
+  <tr><th>GPIO</th><th>Signal</th><th>GPIO</th><th>Signal</th><th>GPIO</th><th>Signal</th></tr>
+  <tr><td>IO0–IO3</td><td>DI1–DI4</td><td>IO10, IO11, IO18</td><td>DO2–DO4</td><td>IO16 / IO17</td><td>RS-485 TX / RX (UART0)</td></tr>
+  <tr><td>IO4 / IO5</td><td>CAN TX / RX (TWAI)</td><td>IO8</td><td>STATUS LED (strap: pulled up)</td><td>IO21</td><td>RS-485 DE</td></tr>
+  <tr><td>IO6</td><td>VIN_MON (ADC)</td><td>IO9</td><td>BOOT button (strap)</td><td>IO19 / IO20</td><td>Stack bus TX / RX (UART1)</td></tr>
+  <tr><td>IO7</td><td>DO1</td><td>IO12 / IO13</td><td>USB D− / D+</td><td>IO15</td><td>Stack bus DE (strap, harmless with default eFuses)</td></tr>
+  <tr><td colspan="4"></td><td>IO22 / IO23</td><td>I²C SDA / SCL</td></tr>
+</table>
+<p class="small">All 23 GPIO of the WROOM-1 are used. The battery-board interrupt is polled instead of wired. Anything more needs a PCA9555 expander, about +INR 25.</p>
+
+<div class="pb"></div>
+<h2>4. Price — BOM at 100 units</h2>
+<table>
+  <tr><th>#</th><th>Block</th><th>Main parts</th><th class="r">INR</th></tr>
+  <tr><td>1</td><td>Radio + processor</td><td>ESP32-C6-WROOM-1-N8 (LCSC ≈ USD 3.26–3.32 at 100)</td><td class="r">310</td></tr>
+  <tr><td>2</td><td>Power stage</td><td>LMR51420 (owner price 75) + inductor, LDO 3.3 V, 3 Schottky, PTC, TVS, capacitors, USB-C receptacle, DC IN terminal</td><td class="r">140</td></tr>
+  <tr><td>3</td><td>Stack bus</td><td>2 × Micro-Fit-compatible headers, ST3485EB, ESD, jumper</td><td class="r">80</td></tr>
+  <tr><td>4</td><td><b>Isolated RS-485 port (separate line)</b></td><td>Chipanalog CA-IS2092W (LCSC ≈ USD 1.67 at 100), SM712, 2 PTC, termination jumper, 3-pole terminal. A non-isolated port (ST3485EB) would be ≈ 40, so isolation adds ≈ 145</td><td class="r">185</td></tr>
+  <tr><td>5</td><td><b>Isolated CAN port (separate line)</b></td><td>Chipanalog CA-IS2062A (LCSC ≈ USD 1.0–1.2 at 100; stock varies by listing), CAN ESD diode, termination jumper, 3-pole terminal. A non-isolated port (NXP TJA1051T/3) would be ≈ 60, so isolation adds ≈ 80</td><td class="r">140</td></tr>
+  <tr><td>6</td><td>4 digital inputs, protected</td><td>LTV-217 optos, 2 × surge-rated series resistors, reverse diode and SMAJ33CA-class TVS per input, 5-pole terminal (LoRa module BOM 58 + protection ≈ 17)</td><td class="r">75</td></tr>
+  <tr><td>7</td><td>4 digital outputs, protected</td><td>4 × Diodes ZXMS6004FF self-protected low-side MOSFET (LCSC ≈ USD 0.24–0.31 at 100), gate resistors and pull-downs, 5-pole terminal</td><td class="r">120</td></tr>
+  <tr><td>8</td><td>LEDs</td><td>10 LEDs + resistors (PWR, STATUS, 8 IO)</td><td class="r">10</td></tr>
+  <tr><td>9</td><td>Other</td><td>Passives, BOOT / RESET buttons, JST SH I²C port</td><td class="r">35</td></tr>
+  <tr><td>10</td><td>PCB</td><td>2-layer, ENIG, ≈ 70 × 90 mm, antenna keep-out</td><td class="r">60</td></tr>
+  <tr><td>11</td><td>Housing</td><td>DIN-rail plastic housing, V-0 (needed for the on-board antenna)</td><td class="r">90</td></tr>
+  <tr><td>12</td><td>Packing</td><td>Label, ESD bag, carton</td><td class="r">40</td></tr>
+  <tr class="tot"><td></td><td colspan="2">BOM total (target &lt; 1,000)</td><td class="r">1,285</td></tr>
+</table>
+<p class="small">USD prices are converted at the same landed rate as the architecture (≈ INR 95 per USD). LCSC prices were looked up on 2026-12-25 and change often. Every line without a source is an ESTIMATE until quoted. With protected inputs and outputs and isolated RS-485 and CAN, the BOM is ≈ INR 285 over the target. The levers to close the gap are in §7.</p>
+
+<div class="keep"><h3>Build variants for production batches</h3>
+<p class="small">One PCB for every variant. The RS-485 block (line 4) and the CAN block (line 5) are fitted or left unfitted (DNP) per batch; their terminals go with them. The firmware is the same, and the fitted ports are read from a build code in flash.</p>
+<table>
+  <tr><th>Variant</th><th>Lines fitted</th><th class="r">BOM INR (100)</th><th class="r">BOM INR (500)</th><th class="r">Before profit</th><th class="r">After profit</th></tr>
+  <tr><td>Base: Wi-Fi + BLE, 4 DI, 4 DO, stack bus</td><td>1–3, 6–12</td><td class="r">960</td><td class="r">877</td><td class="r">1,640</td><td class="r">2,132</td></tr>
+  <tr><td>Base + isolated RS-485</td><td>+ 4</td><td class="r">1,145</td><td class="r">1,049</td><td class="r">1,918</td><td class="r">2,493</td></tr>
+  <tr><td>Base + isolated CAN</td><td>+ 5</td><td class="r">1,100</td><td class="r">1,007</td><td class="r">1,850</td><td class="r">2,405</td></tr>
+  <tr class="hl"><td>Full: base + isolated RS-485 + isolated CAN</td><td>+ 4 + 5</td><td class="r">1,285</td><td class="r">1,179</td><td class="r">2,128</td><td class="r">2,766</td></tr>
+</table>
+<p class="small">The base variant meets the BOM target of under INR 1,000 (≈ 960). The 500-unit BOM uses distributor price breaks (ESTIMATE until quoted); the prices use the 100-unit BOM and the same build-up as below: BOM + 50 % manufacturing, + INR 200 royalty, + 30 % profit.</p></div>
+
+<h3>Price build-up, full variant (same method as the architecture, page 4)</h3>
+<table>
+  <tr><th>Step</th><th class="r">INR</th></tr>
+  <tr><td>BOM (100 units)</td><td class="r">1,285</td></tr>
+  <tr><td>+ Manufacturing, packing, logistics 50 %</td><td class="r">643</td></tr>
+  <tr><td>= Cost</td><td class="r">1,928</td></tr>
+  <tr><td>+ Firmware royalty (flat, Wi-Fi + BLE)</td><td class="r">200</td></tr>
+  <tr class="hl"><td>= Price before profit</td><td class="r">2,128</td></tr>
+  <tr><td>+ Profit 30 %</td><td class="r">638</td></tr>
+  <tr class="hl"><td>= Price after profit (ex-works)</td><td class="r">2,766</td></tr>
+</table>
+<p class="small">Not included: the 12 V adapter, the battery + charger board, development cost (NRE) and distributor margin.</p>
+
+<div class="keep"><h3>Options (BOM difference)</h3>
+<table>
+  <tr><th>Option</th><th class="r">BOM INR</th></tr>
+  <tr><td>ESP32-C6-WROOM-1-N16: 16 MB flash, ≈ 12 MB log</td><td class="r">+100</td></tr>
+  <tr><td>ESP32-C6-WROOM-1U + SMA antenna, for metal housings or cabinets</td><td class="r">+80 to 150</td></tr>
+    <tr><td>Protected 24 V high-side (sourcing) outputs instead of low-side: TI TPS4H160B (owner price 150) + field 24 V input</td><td class="r">≈ +65</td></tr>
+  <tr><td>Battery socket fitted (for the battery + charger board)</td><td class="r">+10</td></tr>
+</table></div>
+
+<div class="keep"><h3>Against the full-IO Wi-Fi + BLE module (architecture, 2026-12)</h3>
+<table>
+  <tr><th></th><th>Low-cost version (this)</th><th>Full-IO version</th></tr>
+  <tr><td>IO</td><td>4 DI protected, 4 DO low-side short-circuit protected</td><td>6 DI, 4 DO high-side, 4 AI, 2 relays 10 A</td></tr>
+  <tr><td>RS-485 / CAN</td><td>1 + 1, isolated</td><td>1 + 1, isolated</td></tr>
+  <tr><td>Antenna</td><td>On-board PCB antenna</td><td>SMA (proposed for the metal housing)</td></tr>
+  <tr><td>PCB</td><td>2-layer</td><td>4-layer</td></tr>
+  <tr class="hl"><td>BOM at 100</td><td>≈ 1,285</td><td>≈ 1,959</td></tr>
+  <tr><td>Price after profit</td><td>≈ 2,766</td><td>≈ 4,080</td></tr>
+</table></div>
+
+<h2>5. Range and the on-board antenna</h2>
+<ul>
+  <li><b>The radio has plenty of margin.</b> The WROOM-1 sends at up to +20 dBm on Wi-Fi and BLE. Its PCB antenna normally reaches tens of metres indoors. The targets of 5 m for Wi-Fi and 20 m for BLE are well inside that.</li>
+  <li><b>The housing must let the signal out.</b> That means a plastic housing, or at least a plastic window over the antenna end.</li>
+  <li><b>PCB rules:</b> place the antenna at the board edge and keep copper, terminals and screws out of the keep-out area given in the Espressif datasheet.</li>
+  <li><b>Test before sign-off:</b> measure RSSI and packet loss at 5 m (Wi-Fi) and 20 m (BLE, phone), in the housing, on a DIN rail.</li>
+</ul>
+<div class="warn"><b>Metal housings and metal cabinets.</b> A metal housing (the pilot plan, D-37) or a closed steel control cabinet blocks the on-board antenna, and the range targets are then not met. For those installations use the WROOM-1U with an external SMA antenna (option above).</div>
+
+<h2>6. Safety and protection on every port</h2>
+<table>
+  <tr><th>Port / topic</th><th>Protection</th></tr>
+  <tr><td>Device safety</td><td>SELV only (≤ 32 V DC), no mains on the module. Input power limited by a resettable fuse (power source class PS2). UL 94 V-0 housing. Outputs fail safe (off) at power-up, reset and watchdog reset</td></tr>
+  <tr><td>DC IN 5–32 V</td><td>Reverse-polarity Schottky, resettable fuse, TVS for surge, diode OR so there is no back-feed</td></tr>
+  <tr><td>USB-C</td><td>ESD array on D± and VBUS; a Schottky so USB never feeds the stack</td></tr>
+  <tr><td>Stack bus</td><td>ESD / TVS on A and B, ±15 kV ESD transceiver, TVS on BUS_V</td></tr>
+  <tr><td>4 digital inputs</td><td>TVS per input, surge-rated series resistors, reverse diode, opto isolation</td></tr>
+  <tr><td>4 digital outputs</td><td>Self-protected MOSFET per channel: short-circuit current limit, thermal shutdown, inductive clamp, ESD; off in reset</td></tr>
+  <tr><td>RS-485</td><td>Galvanic isolation with an integrated isolated supply; SM712 TVS, resettable fuses on A and B, ±15 kV ESD bus pins, fail-safe receiver</td></tr>
+  <tr><td>CAN</td><td>Galvanic isolation with an integrated isolated supply; CAN ESD diode (PESD2CAN class), bus-fault protection and a dominant time-out in the transceiver</td></tr>
+</table>
+<h2>7. Design choices for low cost, and the gap to INR 1,000</h2>
+<ul>
+  <li><b>One chip, direct IO.</b> The ESP32-C6 drives all 8 IO channels and both serial ports itself. There is no IO expander, no external ADC and no second MCU.</li>
+  <li><b>Watchdog in the chip.</b> The ESP32-C6's own hardware watchdogs replace a separate watchdog chip. Gate pull-downs make every output fail safe.</li>
+  <li><b>Protected low-side outputs.</b> Every output is protected (owner, 2026-12-25), using one self-protected MOSFET per channel: ≈ INR 25 each, against ≈ INR 33 for an NCV8402. This saves about INR 65 against a high-side driver and needs no separate field 24 V input. Loads connect between +24 V and the output.</li>
+  <li><b>Isolated RS-485 and CAN, one chip each.</b> Each chip has its isolated supply built in, so there is no separate DC-DC module. Isolation costs ≈ +145 (RS-485) and ≈ +80 (CAN) over non-isolated ports.</li>
+  <li><b>Low-cost, ESD-rated parts:</b> an ST3485EB on the stack bus (ST is an approved vendor) and a 2-layer PCB.</li>
+</ul>
+
+<div class="warn"><b>Gap to the target: ≈ INR 285.</b> These are required (owner, 2026-12-25: no compromise on device safety):<ul><li>short-circuit protection on every output (≈ +70)</li><li>surge / reverse protection on every input (≈ +17)</li><li>isolated RS-485 (≈ +145)</li><li>isolated CAN (≈ +80)</li></ul>The base variant without the RS-485 and CAN ports (≈ 960) does meet the target; see the build variants in §4. For the full variant, the levers below do not close the gap. Safety comes first, so INR 1,000 is not reachable with this feature set and the gap is reported here. Reliability comes before cost, so the outputs stay protected and the gap is reported here. Levers to close it, for the owner to choose (none applied):
+<table>
+  <tr><th>Lever</th><th class="r">BOM INR</th><th>Consequence</th></tr>
+  <tr><td>ESP32-C6-MINI-1-N4 instead of WROOM-1-N8 (DigiKey India ≈ 238 at 650, 2026-11-14)</td><td class="r">≈ −65</td><td>4 MB flash: two OTA slots leave only ≈ 0.5–1 MB of log. Reverses WB-7 for this model</td></tr>
+  <tr><td>Stack-bus jumper sold with the stack, not in every module box</td><td class="r">−25</td><td>Changes Specs §1.1 (one jumper per module)</td></tr>
+  <tr><td>Per-IO LEDs left out (PWR and STATUS stay)</td><td class="r">−8</td><td>IO state not visible on site</td></tr>
+  <tr><td>Quotes against LCSC prices (housing, connectors, PCB)</td><td class="r">?</td><td>May close the gap without any change</td></tr>
+</table></div>
+<h2>8. Open points for the owner</h2>
+<table>
+  <tr><th>#</th><th>Point</th></tr>
+  <tr><td>L-1</td><td>Is this the new standard Wi-Fi + BLE module (replacing PRD WB-5 / WB-6: 6 DI, 4 AI, 2 relays, isolated ports), or a second, low-cost model next to the full-IO version?</td></tr>
+  <tr><td>L-2</td><td>Housing: the on-board antenna needs plastic (or a plastic window). The pilot plan is a metal housing (D-37).</td></tr>
+  <tr><td>L-3</td><td>Outputs: protected low-side, sinking (this design), or protected high-side, sourcing (+65)? PLC users often expect sourcing outputs.</td></tr>
+    <tr><td>L-5</td><td>Matter firmware: the mature Matter stack for the ESP32-C6 runs on ESP-IDF, not Zephyr (FW-1). Either port or qualify Matter on Zephyr, or allow ESP-IDF for this module. Matter certification (CSA membership + test lab) is needed before the Matter name or logo is used.</td></tr>
+  <tr><td>L-4</td><td>The BOM is ≈ INR 285 over the INR 1,000 target. Accept the gap, or choose levers from §7. Quotes are needed for every ESTIMATE line.</td></tr>
+</table>
+
+</body>
+</html>

@@ -1,0 +1,68 @@
+MPN,Description,Local_INR_100,Local_Source,Online_INR_100,Online_Source,Date,Notes
+ESP32-C6-WROOM-1-N8,"Wi-Fi 6 + BLE 5 + 802.15.4 radio module, 8 MB flash, PCB antenna, pre-certified",310,LCSC USD 3.26-3.32 (architecture),351,TME,2026-12-30,Local: ESTIMATE; DigiKey 393
+LMR51420XDDCR,"Buck converter 4.5-36 V in, 2 A, 500 kHz, SOT-23-6",75,owner price (LoRa BOM),72,DigiKey USD 0.7668,2026-12-29,
+SRN6045TA-100M,"Power inductor 10 uH, 3.2 A, 6 x 6 mm",12,estimate,30,distributor price of 2026-12-29; Arrow 21 at 445 pcs,2026-12-29,Local: ESTIMATE
+TLV75733PDYDR,"LDO 3.3 V 1 A, SOT-23-5 with thermal pad",15,estimate,18.3,Mouser,2026-12-30,Local: ESTIMATE
+USBLC6-2SC6,"ESD protection USB, SOT-23-6",5,estimate (LCSC class),14.4,Arrow / Verical,2026-12-30,Local: ESTIMATE
+USB4105-GF-A,"USB-C receptacle, USB 2.0, 16 pins",20,owner price (LoRa BOM),44.9,TME,2026-12-30,
+THVD1420DR,"RS-485 transceiver 3.3 V, SO-8",50,LCSC C3235215,55.4,DigiKey USD 0.5899,2026-12-29,Local: ESTIMATE; Mouser 79.5 on 2026-12-30
+CDSOT23-SM712,"TVS array for RS-485, -7 V / +12 V, SOT-23",10,estimate (LoRa BOM),29.4,Verical,2026-12-30,Local: ESTIMATE; element14 51
+43650-0400,"Header Micro-Fit 3.0, 1 x 4, right angle (stack bus)",20,owner price (LoRa BOM),59.8,TME at 25 pcs,2026-12-30,
+"TBP02R1-381-02BE + TBP02P1-381-02BE","Terminal 3.81 mm, 2 poles, pluggable: header + plug",13,LCSC WJ15EDG class about 6.5 per pole,28.7,Arrow (header at 5 pcs and plug at 439 pcs),2026-12-30,Local: ESTIMATE
+"TBP02R1-381-03BE + TBP02P1-381-03BE","Terminal 3.81 mm, 3 poles, pluggable: header + plug",19.5,LCSC WJ15EDG class about 6.5 per pole,46.9,Onlinecomponents (header at 250 pcs) + Arrow (plug at 203 pcs),2026-12-30,Local: ESTIMATE
+"TBP02R1-381-05BE + TBP02P1-381-05BE","Terminal 3.81 mm, 5 poles, pluggable: header + plug",32.5,LCSC WJ15EDG class about 6.5 per pole,84.1,Onlinecomponents (header) + Mouser (plug),2026-12-30,Local: ESTIMATE
+DS01-254-S-02BE,"DIP switch, 2-way, 2.54 mm, through-hole (bus termination)",14.85,owner: Sharvi Electronics web shop,41.3,Mouser at 70 pcs,2026-12-30,Local: single-piece retail price of a generic 2-way switch
+B360A-13-F,"Schottky diode 60 V 3 A, SMA",3,owner price (LoRa BOM),17.5,TME,2026-12-30,
+MF-MSMF075/33X-2,"PTC resettable fuse 0.75 A hold, 33 V, 1812",10,owner fuse quote (LoRa BOM),34.5,Mouser,2026-12-30,
+MF-NSMF005/60X-2,"PTC resettable fuse 50 mA hold, 60 V, 1206",10,owner fuse quote (LoRa BOM),5.8,Arrow,2026-12-30,
+SMBJ33CA,"TVS diode bidirectional 600 W, 33 V, SMB",7,estimate (LoRa BOM),14.6,Mouser,2026-12-30,Local: ESTIMATE
+SMBJ33A,"TVS diode unidirectional 600 W, 33 V, SMB",7,estimate (LoRa BOM),8.7,Arrow,2026-12-30,Local: ESTIMATE
+SMAJ33CA,"TVS diode bidirectional 400 W, 33 V, SMA",4,estimate,7.1,TME,2026-12-30,Local: ESTIMATE
+TCAN1044AVDRQ1,"CAN FD transceiver with VIO, +/-58 V bus fault, SO-8",35,LCSC USD 0.22-0.53,56.4,Mouser,2026-12-30,Local: ESTIMATE; only 107 pcs at Mouser
+ESD2CAN36DBZRQ1,"CAN bus ESD protection, 36 V, SOT-23",8,estimate,28,Mouser,2026-12-30,Local: ESTIMATE; no second source yet
+"BSS84,215","P-channel MOSFET 50 V, SOT-23",2,estimate,9.2,TME (onsemi BSS84LT1G),2026-12-30,Local: ESTIMATE; online price of the drop-in alternate
+"BC847B,215","NPN transistor, SOT-23",1,estimate (LoRa BOM),3.8,TME,2026-12-30,Local: ESTIMATE
+LTST-C191KGKT,"LED 0603 green",1.5,estimate,4.5,TME,2026-12-30,Local: ESTIMATE
+PTS645SM43SMTR92 LFS,"Tactile switch 6 x 6 mm, SMD (BOOT, RESET)",2,estimate (LCSC class),17.5,Arrow,2026-12-30,Local: ESTIMATE; price of a generic 6 x 6 mm switch
+ERJ-P06F4701V,"Resistor 0805, 4.7 k, 1 %, 0.5 W, pulse-proof",1,estimate,3.5,TME,2026-12-30,Local: ESTIMATE
+CRM2512-FX-56R0ELF,"Resistor 2512, 56 ohm, 1 %, 2 W",5,estimate (as the 0.1 ohm part),19.7,Mouser,2026-12-30,Local: ESTIMATE
+RT0603BRD07*,"Resistor 0603, 0.1 %, 25 ppm",2.5,estimate,6.5,Mouser (33.2 k),2026-12-30,Local: ESTIMATE; 3.65 k assumed at the same price
+RC0603FR-07*,"Resistor 0603, 1 %",0.3,owner price (LoRa BOM),0.8,Mouser (10 k and 22 k),2026-12-30,
+EEE-FK1H470P,"Electrolytic capacitor 47 uF 50 V, 105 C",1,owner price (LoRa BOM),21.8,TME,2026-12-30,
+CL31A106KBHNNNE,"Ceramic capacitor 10 uF 50 V, 1206",1,owner cap: ceramic capacitors at most INR 1,4.4,Verical,2026-12-30,Local: ESTIMATE; Mouser class 18
+CL31A226KAHNNNE,"Ceramic capacitor 22 uF 25 V, 1206",1,owner cap: ceramic capacitors at most INR 1,8.4,Verical,2026-12-30,Local: ESTIMATE
+CL21B106KOQNNNE,"Ceramic capacitor 10 uF 16 V, 0805",1,owner price (LoRa BOM),9.4,Mouser,2026-12-30,
+CL21A226MPQNNNE,"Ceramic capacitor 22 uF 10 V, 0805",1,owner cap: ceramic capacitors at most INR 1,2.7,Verical,2026-12-30,Local: ESTIMATE
+CL10B105KA8NNNC,"Ceramic capacitor 1 uF 25 V, 0603",0.5,owner cap: ceramic capacitors at most INR 1,5.7,TME,2026-12-30,Local: ESTIMATE
+GRM155R71H*,"Ceramic capacitor 50 V X7R, 0402",0.5,owner price (LoRa BOM),1.4,Arrow (100 nF),2026-12-30,
+GRM1555C1H101JA01D,"Ceramic capacitor 100 pF 50 V C0G, 0402",0.5,owner cap: ceramic capacitors at most INR 1,1.1,Arrow,2026-12-30,Local: ESTIMATE
+SSW-104-01-G-D,"Socket 2 x 4, 2.54 mm (battery board)",6,estimate (LoRa BOM),68.9,Verical at 8 pcs,2026-12-30,Local: ESTIMATE for a generic socket
+SM04B-SRSS-TB(LF)(SN),"Connector JST SH 1.0 mm, 4 pins (I2C display port)",15,estimate (LoRa BOM),26.2,Verical at 200 pcs,2026-12-30,Local: ESTIMATE
+PCB-WIFI-2L,"PCB 2 layers FR-4, 1.6 mm, ENIG, about 70 x 90 mm",85,estimate (LoRa board of 60 x 60 mm is 70),,,2026-12-27,Local: ESTIMATE
+ENCL-45,"Enclosure (owner: metal, under INR 100; plastic over the antenna end)",100,owner limit (D-37),,,2026-12-17,Local: ESTIMATE
+LABELS,"Front label + rating label with QR code",8,estimate (LoRa BOM),,,2026-12-07,Local: ESTIMATE
+PACK,"ESD bag + printed carton",20,estimate (LoRa BOM),,,2026-12-07,Local: ESTIMATE
+JUMPER-STACK,"Stack jumper: 2 Micro-Fit housings, 8 crimps, wire",64,estimate (LoRa BOM),,,2026-12-07,Local: ESTIMATE; one per module in a stack
+WS2812B-2020-V6,"RGB LED 2 x 2 mm, single-wire data (status)",9.8,TME (no local quote yet),9.8,TME,2026-12-30,Local: ESTIMATE
+DRV8844PWPR,"Push-pull output driver, 4 channels, 8-60 V, HTSSOP-28",68,LCSC C177807 USD 0.7238 at 100 pcs,269.5,Verical / Arrow,2026-12-30,Local: ESTIMATE; about 63 at 500 and 61 at 1000 pcs; element14 281 and Mouser 311
+PAC1954T-E/4MX,"4-channel voltage and current monitor, I2C, VQFN-16",100,owner: below INR 100 (upper limit used),176.4,element14 at 100 pcs,2026-12-30,LCSC about USD 2.47; Mouser 187 (other package)
+ERJ-8BWFR030V,"Resistor 1206, 0.03 ohm, 1 %, current sense",6,estimate,28.7,Mouser,2026-12-30,Local: ESTIMATE
+"BAS40-06,215","Schottky diode pair 40 V, common anode, SOT-23",2,estimate,8.8,Arrow,2026-12-30,Local: ESTIMATE
+SI4401DDY-T1-GE3,"P-channel MOSFET 40 V, 15 mohm, SO-8 (reverse protection)",25,estimate,54.4,element14,2026-12-30,Local: ESTIMATE
+BZT52C12-7-F,"Zener diode 12 V, SOD-123",1,estimate,8,Mouser,2026-12-30,Local: ESTIMATE
+LTST-C191KRKT,"LED 0603 red",1.5,estimate,6.8,Mouser,2026-12-30,Local: ESTIMATE
+"TBP02R1-381-06BE + TBP02P1-381-06BE","Terminal 3.81 mm, 6 poles, pluggable: header + plug",39,LCSC WJ15EDG class about 6.5 per pole,109,Mouser,2026-12-30,Local: ESTIMATE
+GCM188R72A103KA37D,"Ceramic capacitor 10 nF 100 V, 0603",0.5,owner cap: ceramic capacitors at most INR 1,2.6,Mouser,2026-12-30,Local: ESTIMATE
+CL10B474KA8NNNC,"Ceramic capacitor 470 nF 25 V, 0603",0.5,owner cap: ceramic capacitors at most INR 1,5.4,TME,2026-12-30,Local: ESTIMATE
+HF41F/5-ZS,"Relay, slim 5 mm, changeover, 6 A 250 VAC / 30 VDC, 5 V coil",35,owner price 2026-12-30,197.2,TME (Panasonic APF30205),2026-12-30,Online: price of an alternate; LCSC about USD 2.09
+021506.3MXP + 2 x 3517,"Fuse 5 x 20 mm T6.3A 250 V with two clips",10,owner price 2026-12-30 (read as including the clips),62,TME (fuse 23 and clips 2 x 19),2026-12-30,Online: fuse price of another rating of the series
+1N4148W-7-F,"Diode 100 V, SOD-123",0.5,estimate,2.2,TME,2026-12-30,Local: ESTIMATE
+DMG2305UX-13,"P-channel MOSFET 20 V, SOT-23",2.5,estimate,14.5,Mouser,2026-12-30,Local: ESTIMATE
+DMG2302UK-7,"N-channel MOSFET 20 V, SOT-23",2.5,estimate,14.1,Mouser,2026-12-30,Local: ESTIMATE
+"TBP01R1-508-03BE + TBP01P1-508-03BE","Terminal 5.08 mm, 3 poles, 300 V, pluggable: header + plug",24,estimate about 8 per pole,69.8,Arrow (header) + Mouser (plug),2026-12-30,Local: ESTIMATE
+ERJ-P08F2201V,"Resistor 1206, 2.2 k, 1 %, 0.66 W, 500 V, anti-surge",3.9,LCSC C4212406 USD 0.041,6.6,element14,2026-12-30,Local: ESTIMATE; before freight and duty
+MB10S,"Bridge rectifier 1000 V 0.5 A, SMD",2,LCSC C2488 USD 0.021 (class price),5,TME,2026-12-30,Local: ESTIMATE; before freight and duty
+SMAJ440A,"TVS diode 400 W, 440 V, SMA",10,LCSC C841117 USD 0.104,24,element14,2026-12-30,Local: ESTIMATE; before freight and duty; Arrow 9.4
+BSS126H6327XTSA2,"Depletion MOSFET 600 V, SOT-23",11.8,LCSC C534596 USD 0.125 at 50 pcs,17.8,TME,2026-12-30,Local: ESTIMATE; before freight and duty; element14 36
+VOL618A-3X001T,"Optocoupler 5 kV, 8 mm creepage, LSOP-4",28.1,LCSC C2838506 USD 0.2994 (no stock that day),37.6,Mouser,2026-12-30,Local: ESTIMATE; before freight and duty; element14 40.7
+"TBP01R1-508-02BE + TBP01P1-508-02BE","Terminal 5.08 mm, 2 poles, 300 V, pluggable: header + plug",16,estimate about 8 per pole,43.3,Mouser (header) + TME (plug),2026-12-30,Local: ESTIMATE

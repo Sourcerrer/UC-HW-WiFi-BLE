@@ -1,0 +1,88 @@
+"""Worst-case power of every resistor against its rating, from the netlist. Writes docs/resistor-power.md.
+    python3 esp32-c6/tools/resistor_power.py net.xml
+Rule: at most 60 % of the rating at 85 C board temperature in the worst continuous case. Standard size is 0603 (owner).
+"""
+import os
+import sys
+import xml.etree.ElementTree as ET
+
+OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "docs", "resistor-power.md")
+RATED = {"RC0603": 0.10, "RT0603": 0.10, "ERJ-P06": 0.50, "ERJ-P08": 0.66, "CRM2512": 2.0, "ERJ-8BW": 0.50}        # W at 70 C, makers' datasheets
+TMAX, T = 155.0, 85.0
+LIMIT = 0.60
+V3, V5, VIN = 3.47, 5.25, 33.0           # rails + 5 %; 33 V = highest continuous voltage on a field terminal
+VLED = 1.7                               # lowest LED voltage
+
+
+def v(volts):
+    return lambda r: volts ** 2 / r
+
+
+def i(amps):
+    return lambda r: amps ** 2 * r
+
+
+# PTC MF-NSMF005: hold current over temperature (Bourns); it needs about 3 x hold to trip, so anything below can last
+HOLD = {-40: 0.076, -20: 0.068, 0: 0.060, 23: 0.050, 40: 0.043, 60: 0.034, 85: 0.023}
+
+RULES = {                                # (block, value): (worst case, power function)
+    ("radio", "10k"): ("3.3 V across it", v(V3)), ("radio", "1k"): ("3.3 V across it (BOOT pressed)", v(V3)), ("radio", "330"): ("LED data line, 3.3 V across it", v(V3)),
+    ("power_rails", "100k"): ("4.4 V feedback top", v(V5 - 0.6)), ("power_rails", "13.7k"): ("0.6 V feedback bottom", v(0.6)),
+    ("power_rails", "1k"): ("power LED on 5 V", v(V5 - VLED)), ("usb_c", "5.1k"): ("CC pin at 5.5 V", v(5.5)),
+    ("battery", "4.7k"): ("I2C line held low", v(V3)), ("stack_bus", "10k"): ("3.3 V across it", v(V3)),
+    ("rs485", "4.7k"): ("3.3 V across it", v(V3)), ("rs485", "10k"): ("3.3 V across it", v(V3)), ("can", "2.2k"): ("3.3 V across it", v(V3)),
+    ("can", "33.2k"): ("33 V on the terminal", v(VIN * 33.2 / 36.85)), ("can", "3.65k"): ("33 V on the terminal", v(VIN * 3.65 / 36.85)),
+    ("can", "4.7k"): ("CAN line at 3.3 V", v(V3)),
+    ("termination", "56"): ("24 V miswire just below the fuse trip point, at -40 C", i(3 * HOLD[-40])),
+    ("digital_inputs", "4.7k"): ("33 V on the input", v(VIN)), ("digital_inputs", "100k"): ("33 V on the input", v(VIN)),
+    ("digital_inputs", "22k"): ("-33 V on the input", v(5.95)), ("digital_inputs", "47k"): ("input ON", v(V3)), ("digital_inputs", "2.2k"): ("LED on", v(V3 - VLED)),
+    ("isolated_inputs", "2.2k"): ("1 mA, more than the current source lets through", i(1.0e-3)), ("isolated_inputs", "3.3k"): ("1 mA", i(1.0e-3)),
+    ("isolated_inputs", "10k"): ("3.3 V across it", v(V3)), ("isolated_inputs", "22k"): ("base voltage", v(0.9)), ("isolated_inputs", "47k"): ("input ON", v(V3)),
+    ("digital_outputs", "0.03"): ("2.5 A, more than the driver may carry", i(2.5)), ("digital_outputs", "1k"): ("3.3 V across it (fault LED path)", v(V3)),
+    ("digital_outputs", "22k"): ("output LED at 30 V", v(30.0)), ("digital_outputs", "4.7k"): ("enable line high", v(V3)), ("digital_outputs", "100k"): ("30 V load supply", v(30.0)),
+    ("relays", "10k"): ("relay line low", v(V5)), ("relays", "2.2k"): ("relay LED", v(V5 - VLED)),
+}
+
+
+def ohms(s):
+    return float(s[:-1]) * 1e3 if s.endswith("k") else float(s)
+
+
+groups, bad = {}, 0
+for c in ET.parse(sys.argv[1]).getroot().find("components"):
+    r = c.get("ref")
+    if r[0] == "R":
+        f = {x.get("name"): x.text or "" for x in c.iter("field")}
+        groups.setdefault((f["Block"], c.findtext("value"), f["MPN"]), []).append(int(r[1:]))
+rows = []
+for (b, val, mpn), refs in sorted(groups.items(), key=lambda g: min(g[1])):
+    case, fn = RULES[(b, val)]                                   # KeyError = a resistor without a calculation
+    rated = next(w for k, w in RATED.items() if mpn.startswith(k))
+    p = fn(ohms(val))
+    if b == "termination":                                       # the fuse sets the current: check the film temperature at every point
+        rth = (TMAX - 70) / rated
+        film = max(t + (3 * h) ** 2 * ohms(val) * rth for t, h in HOLD.items())
+        use, ok = film / TMAX, film <= 0.9 * TMAX
+        note = "film at most %.0f C (limit 155 C)" % film
+    else:
+        use = p / (rated * (TMAX - T) / (TMAX - 70))
+        ok, note = use <= LIMIT, "%.0f %%" % (use * 100) if use >= 0.01 else "< 1 %"
+    bad += not ok
+    size = next(s for s in ("0603", "0805", "1206", "2512") if s in mpn or (s == "0805" and "P06" in mpn) or (s == "1206" and ("ERJ-8" in mpn or "P08" in mpn)))
+    rows.append((", ".join("R%d" % x for x in sorted(refs)), val, case, "%.1f mW" % (p * 1e3) if p < 0.1 else "%.2f W" % p, size, "%.2f W" % rated, note, ok))
+    print("%-4s %-22s %-6s %9s of %s  %s" % ("ok" if ok else "FAIL", rows[-1][0][:22], val, rows[-1][3], rows[-1][5], note))
+n = sum(len(g) for g in groups.values())
+with open(OUT, "w", encoding="utf-8") as fh:
+    fh.write("# Resistor power check\n\nGenerated by `tools/resistor_power.py` from the schematic netlist; %d resistors. Standard size is 0603 (owner, 2026-12-30); "
+             "a larger size only where the power needs it. Use = worst continuous power against the rating at 85 °C; limit 60 %%. Calculated, not measured.\n\n"
+             "| Resistors | Value | Worst case | Power | Size | Rating at 70 °C | Use |\n|---|---|---|---|---|---|---|\n" % n)
+    for r in rows:
+        fh.write("| %s |\n" % " | ".join(r[:7]))
+    fh.write("\n**Short overloads**\n\n- **Termination (56 Ω):** 24 V across the bus gives about 0.21 A, 2.4 W per resistor, 30 V gives 3.8 W. The fuse trips in about 1 s at 23 °C (typical), "
+             "but may never trip below about -20 °C. The part stands 10 W for 5 s and the current below the trip point for any time. A 0.66 W 1206 part would burn.\n"
+             "- **Output shunt (0.03 Ω):** a short gives several amperes for about 5 µs until the driver cuts off: no heating.\n"
+             "- **Isolated inputs (2.2 kΩ, 1206):** the resistors carry less than 1 mA at any input voltage. If the MOSFET fails shorted at 300 V, about 40 mA flows and the 0603 resistor "
+             "behind it is overloaded about 50 times: it must open safely; to be tested on the first board.\n"
+             "- **Input load (4.7 kΩ):** 24 V, the normal case, is 0.12 W. A standard 0603 part (0.1 W) would be overloaded in normal use.\n")
+print("resistors: %d, failed: %d" % (n, bad))
+sys.exit(bool(bad))

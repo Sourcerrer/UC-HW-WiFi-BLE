@@ -1,23 +1,27 @@
 # UC-HW-WiFi-BLE — Wi-Fi + BLE module hardware
 
-The Wi-Fi + BLE module: ESP32-C6-WROOM-1-N8 with node IO (6 DI, 4 DO, 4 AI, 2 relays) and isolated RS-485 + CAN 2.0, in the 45 mm housing.
+The Wi-Fi + BLE module of the Universal Controller family, in the 45 mm housing. The repo holds more than one design: each design has its own folder with its spec, BOM, mechanical CAD and production notes. The shared library `lib/` sits at the top and serves every design.
 
-This repo holds its schematics, PCBs, bill of materials, mechanical CAD and production guidelines. Requirements live in the umbrella repo `Universal-Controller_Hardware`, in `docs/arch/docs/01_Requirements_PRD.md` (WB-1 to WB-7); the shared interfaces (stack bus, 4G UART link, battery socket, power stage, enclosure family) in `docs/arch/docs/02_Specifications.md`.
+Requirements live in the umbrella repo `Universal-Controller_Hardware`, in `docs/arch/docs/01_Requirements_PRD.md` (WB-1 to WB-8); the shared interfaces (stack bus, 4G UART link, battery socket, power stage, enclosure family) in `docs/arch/docs/02_Specifications.md`.
 
-## Status
+## Designs
 
-Design not started.
+| Folder | Design | Status |
+|---|---|---|
+| [esp32-c6/](esp32-c6/README.md) | ESP32-C6-WROOM-1-N8: simple low-cost version (4 DI, 4 DO with current measurement, RS-485, CAN or 2 AI, on-board antenna); older full-IO spec and brochure still to update | Schematic drawn, BOM V0.2 |
+| *(to follow)* | Alternative Wi-Fi + BLE design | Not started |
 
 ## Folders
 
 | Folder | Contents |
 |---|---|
-| `lib/` | Shared library `UC-HW-Lib` (git submodule, pinned) |
-| `docs/` | Design spec: block diagram, pin maps, calculations, power budget, design reviews |
-| `bom/` | BOM per board (generated from KiCad), module BOM (boards + housing + fixings + packaging), `prices.csv` |
-| `mech/` | build123d (Python) sources for cut-outs, front label and fit check; exports STEP / DXF / PDF / PNG |
-| `production/` | Production guidelines: fab notes, assembly, programming, test, QC, labelling, packaging |
-| `fab/` | Generated fab outputs — not in git; zipped into each release |
+| `lib/` | Shared library `UC-HW-Lib` (git submodule, pinned), used by every design |
+| `<design>/docs/` | Design spec: block diagram, pin maps, calculations, power budget, design reviews; `marketing/` for customer documents |
+| `<design>/bom-src/`, `<design>/bom/` | BOM sources (parts, prices) and the issued BOMs per version |
+| `<design>/tools/` | Generators (BOM) |
+| `<design>/mech/` | build123d (Python) sources for cut-outs, front label and fit check; exports STEP / DXF / PDF / PNG |
+| `<design>/production/` | Production guidelines: fab notes, assembly, programming, test, QC, labelling, packaging |
+| `<design>/fab/` | Generated fab outputs — not in git; zipped into each release |
 
 ## Getting it
 
